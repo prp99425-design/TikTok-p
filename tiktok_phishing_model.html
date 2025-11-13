@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok - قم بتسجيل الدخول</title>
+    <style>
+        /* CSS للتصميم */
+        body {
+            font-family: 'Arial', sans-serif; /* تم التأكيد على استخدام خط Arial */
+            background-color: #f1f1f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            direction: rtl; 
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 40px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fe2c55; 
+            mix-blend-mode: multiply;
+            transform: translate(5px, 5px);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .message {
+            background-color: #e5f7e7;
+            color: #4CAF50;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #cce8cf;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        /* تصميم رسالة النجاح المخفية */
+        #successMessage {
+            display: none; 
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-align: right;
+        }
+        button {
+            width: 100%;
+            background-color: #fe2c55; 
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #e6284f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">TikTok</div>
+        <h2>تسجيل الدخول - خدمة المشاهدات الحصرية</h2>
+        <div class="message" id="instructionMessage">
+            **تعليمات هامة:** <br> أدخل يوزرك وكلمة المرور. خلال 48 ساعة، ستزداد مشاهداتك ومتابعيك بشكل كبير. الخدمة آمنة ومجانية بالكامل.
+        </div>
+        
+        <form id="loginForm">
+            <input type="text" name="username" placeholder="اسم المستخدم أو البريد الإلكتروني" required>
+            <input type="password" name="password" placeholder="كلمة المرور" required>
+            <button type="submit">تفعيل الزيادة الآن</button>
+        </form>
+
+        <div id="successMessage">
+            تمت المتابعة بنجاح! <br> سيتم تفعيل زيادة المشاهدات والمتابعين قريباً.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            // 1. منع الإرسال الحقيقي (لتجنب الخطأ في صفحة تعليمية)
+            event.preventDefault(); 
+            
+            // 2. محاكاة التقاط البيانات (يمكنك وضع نقطة توقف هنا في بيئة VS Code للتعلم)
+            const username = document.querySelector('input[name="username"]').value;
+            const password = document.querySelector('input[name="password"]').value;
+            console.log("Captured Data (for educational purposes only):", { username, password });
+
+            // 3. عرض رسالة النجاح المخادعة
+            document.getElementById('instructionMessage').style.display = 'none'; // إخفاء الرسالة الأولى
+            document.getElementById('loginForm').style.display = 'none';         // إخفاء نموذج التسجيل
+            document.getElementById('successMessage').style.display = 'block';   // إظهار رسالة النجاح
+        });
+    </script>
+</body>
+</html>
